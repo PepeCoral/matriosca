@@ -170,7 +170,7 @@ function eyeIcon() {
   return '<span class="eye"><svg class="eye-closed" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c2.5 4 5.5 6 9 6s6.5-2 9-6"/><path d="M12 18v2M7.5 17l-1 1.8M16.5 17l1 1.8M4.5 14.5 3 16M19.5 14.5 21 16"/></svg><svg class="eye-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/></svg></span>';
 }
 
-function renderHints() {
+function renderHints(animateLast = false) {
   hintsEl.innerHTML = "";
   const sel = getSelected();
   if (!sel) return;
@@ -182,7 +182,7 @@ function renderHints() {
   list.className = "hint-list";
   for (let i = 0; i < shown; i++) {
     const item = document.createElement("div");
-    item.className = "hint-item";
+    item.className = "hint-item" + (animateLast && i === shown - 1 ? " pop-in" : "");
     item.textContent = hints[i];
     list.append(item);
   }
@@ -197,7 +197,7 @@ function renderHints() {
       `<span class="hint-text">Ver pista ${shown + 1}/${total}</span>`;
     btn.addEventListener("click", () => {
       state.hintIndex[sel.id] = shown + 1;
-      renderHints();
+      renderHints(true);
     });
     hintsEl.append(btn);
   } else if (total === 0) {
@@ -266,6 +266,21 @@ formEl.addEventListener("submit", (e) => {
   e.preventDefault();
   const v = inputEl.value.trim();
   if (v) tryAnswer(v);
+});
+
+function syncViewport() {
+  const vv = window.visualViewport;
+  if (!vv) return;
+  const keyboard = window.innerHeight - vv.height - vv.offsetTop;
+  document.body.classList.toggle("keyboard-open", keyboard > 80);
+}
+if (window.visualViewport) {
+  window.visualViewport.addEventListener("resize", syncViewport);
+  window.visualViewport.addEventListener("scroll", syncViewport);
+  syncViewport();
+}
+inputEl.addEventListener("focus", () => {
+  setTimeout(() => inputEl.scrollIntoView({ block: "nearest", behavior: "smooth" }), 200);
 });
 
 const FALLBACK_PUZZLE = {

@@ -1,10 +1,14 @@
 input {
     border-radius: 9pt;
     border: 2.5pt solid black;
-    padding: 5pt 10pt;
+    padding: 8px 12px;
     box-shadow: 3pt 3pt 0px black;
-    font-size: 24pt;
+    font-size: clamp(14pt, 4.8vw, 22pt);
     outline: none;
+    flex: 1 1 160px;
+    min-width: 0;
+    max-width: 360px;
+    font-family: "IBM Plex Mono", monospace;
 }
 input:focus,
 input:focus-visible {
@@ -17,6 +21,7 @@ form {
     align-items: center;
     width: 100%;
     gap: 8pt;
+    flex-wrap: wrap;
 }
 
 .hints {
@@ -31,11 +36,13 @@ form {
     border: 2.5pt solid black;
     background-color: antiquewhite;
     border-radius: 9pt;
-    min-width: 450px;
+    width: min(450px, 100%);
+    min-width: 0;
     padding: 10pt;
     display: flex;
     align-items: center;
     gap: 8pt;
+    box-sizing: border-box;
 }
 
 .submit-btn {
@@ -80,14 +87,15 @@ body {
     font-weight: 600;
     font-size: 16pt;
 
-    max-width: 600px;
+    max-width: 760px;
     margin: 0 auto;
 
     min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 16pt 16pt 180pt;
+    padding: 16px 16px 210px;
     box-sizing: border-box;
 }
 
@@ -98,14 +106,15 @@ p {
 
 .bottom {
     position: fixed;
-    bottom: 16pt;
+    bottom: max(12px, env(safe-area-inset-bottom));
     left: 50%;
     transform: translateX(-50%);
-    width: min(600px, calc(100% - 32pt));
+    width: min(760px, calc(100% - 24px));
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 10pt;
+    z-index: 5;
 }
 
 .eye {
@@ -147,26 +156,37 @@ p {
 
 /* game */
 .game {
-    width: 100%;
+    width: min(720px, 100%);
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: flex-start;
     margin: auto 0;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 8px 2px;
 }
 .status {
-    font-size: 10pt;
+    font-size: clamp(8pt, 2.4vw, 10pt);
     letter-spacing: 0.5pt;
     text-transform: uppercase;
     color: #555;
     margin-bottom: 10pt;
     min-height: 1.2em;
+    text-align: center;
+    flex: 0 0 auto;
+    margin-top: auto;
 }
 .puzzle {
-    margin: 0;
+    margin: 0 0 auto 0;
     text-align: center;
-    font-size: 18pt;
-    line-height: 1.7;
+    font-size: clamp(13pt, 3.8vw, 22pt);
+    line-height: 1.75;
     transition: transform 0.2s ease;
+    overflow-wrap: anywhere;
+    width: 100%;
 }
 .puzzle.pulse {
     animation: pulse 0.35s ease;
@@ -250,11 +270,16 @@ p {
     flex-direction: column;
     gap: 6pt;
     box-sizing: border-box;
+    color: #111;
 }
 .hint-item {
     padding-left: 10pt;
     position: relative;
     line-height: 1.35;
+    color: #111;
+    opacity: 1;
+}
+.hint-item.pop-in {
     animation: reveal 0.25s ease;
 }
 .hint-item::before {
@@ -271,7 +296,7 @@ p {
     to { opacity: 1; transform: translateY(0); }
 }
 .hint.muted {
-    opacity: 0.7;
+    color: #666;
 }
 
 form.shake {
@@ -287,4 +312,90 @@ form.shake {
 form.done {
     opacity: 0.4;
     pointer-events: none;
+}
+
+@media (max-width: 700px) {
+    body {
+        padding: 14px 12px 220px;
+        font-size: 14pt;
+    }
+    .puzzle {
+        line-height: 1.65;
+    }
+    .hint {
+        padding: 9pt;
+    }
+    .hint-btn {
+        width: 100%;
+        max-width: none;
+    }
+    .hint-list {
+        width: 100%;
+    }
+    form {
+        gap: 10px;
+    }
+    input {
+        width: 100%;
+        max-width: none;
+        font-size: 16px;
+    }
+    .submit-btn {
+        width: 100%;
+        max-width: 220px;
+    }
+    .submit-btn span {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+@media (max-width: 420px) {
+    body {
+        padding-bottom: 240px;
+    }
+    .bottom {
+        width: calc(100% - 20px);
+    }
+    .submit-btn {
+        max-width: none;
+    }
+}
+
+/* mobile keyboard open */
+body.keyboard-open {
+    padding-bottom: 8px;
+}
+body.keyboard-open .game {
+    margin: 0;
+    width: 100%;
+    justify-content: flex-start;
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: 45dvh;
+    overflow-y: auto;
+}
+body.keyboard-open .puzzle {
+    font-size: clamp(12pt, 3.6vw, 16pt);
+    line-height: 1.5;
+}
+body.keyboard-open .bottom {
+    position: static;
+    transform: none;
+    width: min(760px, 100%);
+    margin-top: 8px;
+    gap: 8px;
+    flex: 0 0 auto;
+}
+body.keyboard-open #answer-form {
+    order: -1;
+}
+body.keyboard-open .hints {
+    max-height: 20dvh;
+    overflow: auto;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+}
+body.keyboard-open .status {
+    margin-bottom: 4px;
 }

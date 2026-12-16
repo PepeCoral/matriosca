@@ -1,0 +1,34 @@
+{
+  "title": "Bécquer",
+  "root": {
+    "clue": [
+      "Volverán las ",
+      {
+        "answer": "oscuras golondrinas",
+        "hints": ["Lo que vuelve, descrito con color"],
+        "clue": [
+          {
+            "answer": "oscuras",
+            "hints": ["Sin luz", "Opuesto de claras"],
+            "clue": "opuesto de claras"
+          },
+          " ",
+          {
+            "answer": "golondrinas",
+            "hints": ["Aves migratorias", "Vuelven en primavera"],
+            "clue": [
+              "aves que ",
+              {
+                "answer": "vuelven",
+                "hints": ["Regresan"],
+                "clue": "regresan después de irse"
+              },
+              " en primavera"
+            ]
+          }
+        ]
+      },
+      " en tu balcón sus nidos a colgar"
+    ]
+  }
+}

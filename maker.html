@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./game.css">
+  <title>Maker - Matrioscas</title>
+  <style>
+    body { max-width: 1400px; align-items: stretch; padding: 16pt; min-height: 100vh; box-sizing: border-box; }
+    h1 { margin: 4pt 0 2pt; font-size: 20pt; text-align: center; }
+    .sub { text-align:center; font-size: 10pt; color:#555; margin-bottom: 14pt; }
+    .layout { display:grid; grid-template-columns: minmax(340px, 1fr) 420px; gap: 14pt; width:100%; align-items:start; }
+    .panel { border: 2.5pt solid black; border-radius: 9pt; background: #fffaf2; padding: 12pt; box-shadow: 3pt 3pt 0 black; min-width:0; }
+    .panel h2 { margin: 0 0 10pt; font-size: 12pt; text-transform: uppercase; letter-spacing: .5pt; }
+    label { display:block; font-size: 10pt; margin: 6pt 0 4pt; color:#333; }
+    input[type="text"], textarea { width: 100%; box-sizing: border-box; border-radius: 8pt; border: 2px solid black; padding: 8pt 9pt; font: inherit; font-size: 11pt; outline: none; background: white; }
+    textarea { min-height: 84px; resize: vertical; line-height: 1.45; }
+    input:focus, textarea:focus { box-shadow: 0 0 0 2px rgba(255,64,64,0.2); }
+    .btn { border: 2px solid black; background: #ff4040; color: #000; border-radius: 8pt; padding: 7pt 10pt; font: inherit; font-size: 10pt; font-weight: 600; cursor:pointer; box-shadow: 2pt 2pt 0 black; }
+    .btn:hover { transform: translate(1px,1px); box-shadow: 1pt 1pt 0 black; }
+    .btn:active { transform: translate(2pt,2pt); box-shadow: 0 0 0 black; }
+    .btn.sec { background: antiquewhite; }
+    .btn.ghost { background: #fff; }
+    .btn.sm { padding: 5pt 8pt; font-size: 9pt; }
+    .btn:disabled { opacity:.45; cursor: default; transform:none; box-shadow: 2pt 2pt 0 black; }
+    .row { display:flex; gap:8pt; align-items:center; flex-wrap: wrap; }
+    .stack { display:flex; flex-direction:column; gap:10pt; }
+
+    /* graph */
+    .graph-wrap { border: 2px dashed #d8c9b3; border-radius: 8pt; background: #fff; overflow: auto; min-height: 260px; max-height: 48vh; position: relative; }
+    .graph { position: relative; }
+    .graph svg { position:absolute; top:0; left:0; pointer-events:none; }
+    .g-node { position:absolute; border:2px solid #000; border-radius: 10px; background:#fffaf2; padding:8px 10px; font-size:10pt; cursor:pointer; box-shadow: 2px 2px 0 rgba(0,0,0,0.08); width: 190px; box-sizing: border-box; overflow: hidden; }
+    .g-node:hover { transform: translateY(-1px); }
+    .g-node.sel { border-color:#ff4040; box-shadow: 0 0 0 2px rgba(255,64,64,0.2), 2px 2px 0 rgba(0,0,0,0.08); background:#fff; }
+    .g-node.root { background:#ff4040; color:#000; }
+    .g-node.root.sel { box-shadow: 0 0 0 2px rgba(255,64,64,0.35), 2px 2px 0 rgba(0,0,0,0.1); }
+    .g-kind { font-size:8pt; text-transform:uppercase; letter-spacing:.4pt; opacity:.75; margin-bottom:3px; }
+    .g-label { font-weight:600; line-height:1.3; word-break: break-word; }
+    .g-meta { font-size:8pt; opacity:.7; margin-top:4px; }
+
+    .editor-head { display:flex; align-items:flex-start; justify-content:space-between; gap:10pt; margin-bottom:8pt; }
+    .crumb { font-size:9pt; color:#666; margin-bottom:4pt; line-height:1.4; }
+    .crumb span { cursor:pointer; text-decoration: underline; color:#a33; }
+    .crumb span.current { text-decoration:none; color:#333; cursor:default; }
+    .badge { font-size: 9pt; text-transform: uppercase; letter-spacing: .4pt; padding: 2pt 7pt; border-radius: 20px; border: 1.5px solid #000; background: antiquewhite; display:inline-block; }
+    .badge.root-b { background: #ff4040; }
+    .help { font-size: 10pt; color:#444; line-height: 1.5; margin-top: 8pt; }
+    .muted { color:#666; font-size:10pt; }
+    .card { border: 1.5px solid #d8c9b3; border-radius: 8pt; padding: 10pt; background: #fffdf9; }
+
+    .clue-editor { display:flex; flex-wrap:wrap; gap:6pt; align-items:flex-start; padding:10pt; min-height:84px; border:2px dashed #d8c9b3; border-radius:8pt; background:#fff; line-height:1.8; }
+    .token { border-radius:6pt; padding:4pt 6pt; font-size:11pt; position:relative; }
+    .token-text { background:#f6f1e8; border:1px solid #eadfcd; cursor:text; min-width:28px; outline:none; white-space: pre-wrap; }
+    .token-text:focus { box-shadow: 0 0 0 2px rgba(255,64,64,0.18); border-color:#e6b8b8; }
+    .token-text:empty:before { content: 'texto...'; color:#aaa; }
+    .token-q { background: rgba(255,64,64,0.08); border:1.5px solid rgba(255,64,64,0.35); color:#111; cursor:pointer; display:inline-flex; gap:6pt; align-items:center; vertical-align: middle; }
+    .token-q:hover { background: rgba(255,64,64,0.14); }
+    .token-q .ans { font-weight:600; color:#b61f1f; }
+    .token-q .open { font-size:9pt; color:#a33; border:1px solid rgba(255,64,64,0.35); background:#fff; border-radius:5px; padding:1pt 5pt; }
+
+    .inline-add { margin-top:8pt; display:flex; gap:8pt; flex-wrap:wrap; align-items:center; }
+    .selection-hint { font-size:9pt; color:#666; margin-top:6pt; min-height:1.2em; }
+    .pick { background:#fff3a8; padding: 0 3px; border-radius: 3px; }
+
+    .preview { font-size: 13pt; line-height: 1.8; min-height: 70px; padding: 10pt; background: white; border-radius: 6pt; border: 2px dashed #d8c9b3; }
+    .preview .p-node { color: #ff4040; background: rgba(255,64,64,0.08); padding: 1pt 3pt; border-radius: 4pt; }
+    .out { min-height: 220px; font-size: 10pt; font-family: "IBM Plex Mono", monospace; }
+    .error { color: #b00020; font-size: 10pt; margin-top: 6pt; min-height: 1.2em; white-space: pre-wrap; }
+
+    @media (max-width: 1100px) { .layout { grid-template-columns: 1fr; } .graph-wrap { max-height: 300px; } }
+  </style>
+</head>
+<body>
+  <h1>Generador de puzzles</h1>
+  <div class="sub">Selecciona texto, conviértelo en respuesta y escribe la pregunta. La raíz es solo la frase (sin respuesta ni pistas).</div>
+
+  <div class="layout">
+    <div class="stack">
+      <div class="panel">
+        <h2>Árbol visual</h2>
+        <div class="graph-wrap" id="graphWrap">
+          <div class="graph" id="graph"></div>
+        </div>
+        <p class="help">Haz clic en un nodo para editarlo. La estructura se crea convirtiendo texto seleccionado en preguntas.</p>
+      </div>
+
+      <div class="panel">
+        <div class="editor-head">
+          <div>
+            <div id="crumb" class="crumb"></div>
+            <div id="nodeBadge" class="badge"></div>
+          </div>
+          <div class="row" style="justify-content:flex-end;">
+            <button class="btn ghost sm" id="delBtn" type="button">Quitar pregunta</button>
+          </div>
+        </div>
+
+        <div id="metaFields" class="card" style="margin-bottom:10pt;"></div>
+
+        <label>Contenido visible para el jugador</label>
+        <div id="clueEditor" class="clue-editor"></div>
+        <div class="inline-add">
+          <button class="btn sm" id="makeQBtn" type="button" onmousedown="event.preventDefault()">Convertir selección en pregunta</button>
+          <button class="btn sec sm" id="addTextBtn" type="button">+ texto</button>
+        </div>
+        <div id="selHint" class="selection-hint"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Salida</h2>
+      <label for="title">Título</label>
+      <input id="title" type="text" value="" placeholder="Título del puzzle">
+      <label style="margin-top:10pt;">Vista previa</label>
+      <div id="preview" class="preview"></div>
+      <div id="err" class="error"></div>
+      <div class="row" style="margin-top:10pt; margin-bottom:6pt;">
+        <button class="btn" id="downloadBtn" type="button">Descargar puzzle.json</button>
+        <button class="btn sec" id="copyBtn" type="button">Copiar JSON</button>
+        <button class="btn ghost" id="loadBtn" type="button">Cargar JSON</button>
+        <input id="loadFile" type="file" accept=".json,application/json" style="display:none">
+      </div>
+      <label for="out">JSON</label>
+      <textarea id="out" class="out" readonly></textarea>
+    </div>
+  </div>
+
+  <script src="./maker.js"></script>
+</body>
+</html>

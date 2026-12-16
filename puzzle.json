@@ -1,34 +1,102 @@
 {
-  "title": "Bécquer",
+  "title": "Absolute Donde Siempre",
   "root": {
     "clue": [
-      "Volverán las ",
       {
-        "answer": "oscuras golondrinas",
-        "hints": ["Lo que vuelve, descrito con color"],
+        "answer": "Don",
         "clue": [
           {
-            "answer": "oscuras",
-            "hints": ["Sin luz", "Opuesto de claras"],
-            "clue": "opuesto de claras"
-          },
-          " ",
-          {
-            "answer": "golondrinas",
-            "hints": ["Aves migratorias", "Vuelven en primavera"],
+            "answer": "Miguel",
             "clue": [
-              "aves que ",
+              "Famoso por haber reciclado una ",
               {
-                "answer": "vuelven",
-                "hints": ["Regresan"],
-                "clue": "regresan después de irse"
+                "answer": "PR",
+                "clue": "DIOS QUE BUEN __"
+              }
+            ]
+          },
+          " tiene el ___ de no hacer nada a la primera"
+        ]
+      },
+      "de ",
+      {
+        "answer": "Siempre",
+        "clue": [
+          "Antonimo de ",
+          {
+            "answer": "nunca",
+            "clue": "Donde Siempre como _____"
+          }
+        ]
+      },
+      " es un ",
+      {
+        "answer": "mar",
+        "clue": [
+          "Donde desemboca un ",
+          {
+            "answer": "rio",
+            "clue": "El \"\"\"___\"\"\"",
+            "hints": ["Sevilla"]
+          }
+        ]
+      },
+      "ketplace de ",
+      {
+        "answer": "comer",
+        "clue": [
+          "Acción muy repetida por ",
+          {
+            "answer": "Pablo",
+            "clue": [
+              "Persona que le gusta mucho ",
+              {
+                "answer": "Java",
+                "clue": "AbstractSingletonFactoryBuilderProviderManager",
+                "hints": ["Lenguaje de programación"]
               },
-              " en primavera"
+              "Script"
             ]
           }
         ]
       },
-      " en tu balcón sus nidos a colgar"
+      "cio l",
+      {
+        "answer": "oca",
+        "clue": [
+          "De ",
+          {
+            "answer": "puente",
+            "clue": [
+              {
+                "answer": "Pasarela",
+                "clue": "Hotel hotel hotel hotel..."
+              }
+            ]
+          },
+          " a **** y tiro porque me lleva la ",
+          {
+            "answer": "corri",
+            "clue": [
+              "Preterito Perfecto Simple del Indicativo del verbo ",
+              {
+                "answer": "correr",
+                "clue": [
+                  {
+                    "answer": "Deporte",
+                    "clue": "Lo que hay que \"asé\"",
+                    "hints": ["Cristina Cavanillas"]
+                  },
+                  " que consiste en poner un pie detras del otro"
+                ]
+              },
+              " en primera persona"
+            ]
+          },
+          "ente"
+        ]
+      },
+      "l "
     ]
   }
 }

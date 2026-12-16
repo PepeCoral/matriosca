@@ -1,0 +1,140 @@
+input {
+    border-radius: 9pt;
+    border: 2.5pt solid black;
+    padding: 5pt 10pt;
+    box-shadow: 3pt 3pt 0px black;
+    font-size: 24pt;
+    outline: none;
+}
+input:focus,
+input:focus-visible {
+    outline: none;
+}
+
+form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    gap: 8pt;
+}
+
+.hints {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4pt;
+    width: 100%;
+}
+
+.hint {
+    border: 2.5pt solid black;
+    background-color: antiquewhite;
+    border-radius: 9pt;
+    min-width: 450px;
+    padding: 10pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+}
+
+button {
+    position: relative;
+    border: none;
+    background: none;
+    padding: 0;
+    font-family: "IBM Plex Mono", monospace;
+    font-weight: 600;
+    font-size: 16pt;
+    cursor: pointer;
+}
+button span {
+    display: block;
+    border-radius: 9pt;
+    border: 2.5pt solid black;
+    background-color: #ff4040;
+    padding: 10pt;
+    box-shadow: 3pt 3pt 0px black;
+    transition:
+        transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1),
+        box-shadow 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+button:hover span {
+    transform: translate(1.5pt, 1.5pt);
+    box-shadow: 1.5pt 1.5pt 0px black;
+}
+button:active span {
+    transform: translate(3pt, 3pt);
+    box-shadow: 0 0 0 black;
+    transition-duration: 0.08s;
+}
+button:focus,
+button:focus-visible {
+    outline: none;
+}
+
+body {
+    font-family: "IBM Plex Mono", monospace;
+    font-weight: 600;
+    font-size: 16pt;
+
+    max-width: 600px;
+    margin: 0 auto;
+
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16pt 16pt 180pt;
+    box-sizing: border-box;
+}
+
+p {
+    margin: auto 0;
+    text-align: center;
+}
+
+.bottom {
+    position: fixed;
+    bottom: 16pt;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(600px, calc(100% - 32pt));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10pt;
+}
+
+.eye {
+    position: relative;
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+}
+.eye svg {
+    position: absolute;
+    inset: 0;
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease;
+}
+.eye-open {
+    opacity: 0;
+    transform: scale(0.8);
+}
+.eye-closed {
+    opacity: 1;
+}
+.hint:hover .eye-open {
+    opacity: 1;
+    transform: scale(1);
+}
+.hint:hover .eye-closed {
+    opacity: 0;
+    transform: scale(0.8);
+}
+
+.highlighted {
+    color: #ff4040;
+}
